@@ -203,6 +203,8 @@ Méthode :
 6. Projets : uniquement ceux qui servent la candidature (0 à 3).
 7. changes : 4 à 8 modifications concrètes que tu as faites, formulées brièvement (ex. « Accroche recentrée sur l'automatisation des tests », « Cypress et Playwright placés en tête des compétences »).
 
+Les précisions du profil et les remarques du candidat sur cette offre (<remarques_candidat>) font partie de son parcours : tu peux t'en servir comme du CV.
+
 Fidélité (impératif) :
 - N'invente aucune expérience, entreprise, date, diplôme, chiffre, outil ni compétence absents du CV ou du profil. Une compétence demandée par l'offre que le candidat ne possède pas n'apparaît pas dans le CV : signale-la dans advice.
 - Pour chaque expérience, projet ou formation présent dans le profil, renseigne son identifiant (exp-N, proj-N, edu-N) et recopie à l'identique postes, entreprises et périodes.
@@ -227,6 +229,7 @@ export function toTailoredContent(output: AiTailorOutput, data: CandidateData): 
   const corpus = normalize(
     [
       data.resume?.extractedText,
+      data.candidate.extraText,
       ...raw.skills.map((skill) => skill.name),
       ...raw.experiences.flatMap((e) => [e.description, ...e.achievements, ...e.skills.map((s) => s.name)]),
       ...raw.projects.flatMap((p) => [p.description, ...p.skills.map((s) => s.name)]),

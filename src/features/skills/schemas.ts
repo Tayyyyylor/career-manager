@@ -36,3 +36,28 @@ export function splitSkillNames(raw: string): string[] {
   }
   return names;
 }
+
+// Délimiteurs Unicode : `\b` ignore les lettres accentuées (« démontré »).
+const QUALIFIER =
+  /(?<!\p{L})(?:non\s+(?:d[ée]montr[ée]e?s?|pr[ée]cis[ée]e?s?|explicites?|mentionn[ée]e?s?|indiqu[ée]e?s?|renseign[ée]e?s?|prouv[ée]e?s?)|absente?s?|manquante?s?|à confirmer)(?!\p{L})/iu;
+
+/**
+ * Transforme un libellé de compétence rédigé par l'IA en nom de compétence :
+ * « API REST (non explicite) » → « API REST ». Tronque à 60 caractères.
+ */
+export function cleanSkillLabel(label: string): string {
+  let name = label
+    // Parenthèses qui ne contiennent qu'un commentaire.
+    .replace(/\s*\(([^)]*)\)/g, (match, inner: string) => (QUALIFIER.test(inner) ? "" : match))
+    // Commentaire en fin de libellé : « … non démontré ».
+    .replace(new RegExp(`\\s*[-–—,:]?\\s*${QUALIFIER.source}.*$`, "iu"), "")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s,;:–—-]+|[\s,;:–—-]+$/g, "")
+    .trim();
+
+  if (name.length > 60) {
+    const cut = name.slice(0, 60);
+    name = (cut.includes(" ") ? cut.slice(0, cut.lastIndexOf(" ")) : cut).replace(/[\s,;:(/–—-]+$/, "");
+  }
+  return name;
+}

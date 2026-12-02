@@ -40,6 +40,20 @@ Les rubriques (profil, compétences, expériences…) servent ensuite à relire 
 corriger : leurs **dates d'expérience** comptent dans la note et leur contenu
 alimente les CV adaptés.
 
+## Corriger une analyse
+
+Sur la page d'une offre, l'encart **« Ton avis sur l'analyse »** permet de :
+
+- cocher les compétences jugées manquantes que tu as déjà utilisées : elles
+  sont ajoutées à « Mes compétences » ;
+- écrire des **remarques** (outils utilisés, contexte) : elles sont transmises à
+  l'IA pour les analyses et CV adaptés de cette offre, et peuvent être ajoutées
+  aux **« Précisions complémentaires »** du profil, prises en compte pour toutes
+  les offres (complément au CV PDF, qui n'est pas modifiable).
+
+Si la dernière analyse était automatique, la note est recalculée aussitôt ;
+après une analyse IA, relance-la pour la mettre à jour.
+
 ## CV adaptés à une offre
 
 Depuis la page d'une offre, trois façons de générer un CV ciblé :

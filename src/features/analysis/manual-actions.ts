@@ -19,7 +19,7 @@ import { requireUser } from "@/lib/session";
 async function loadContext(userId: string, offerId: string, resumeId: string) {
   const offer = await db.jobOffer.findFirst({ where: { id: offerId, userId } });
   if (!offer) return null;
-  const data = await loadCandidate(userId, resumeId === NO_RESUME ? null : resumeId);
+  const data = await loadCandidate(userId, resumeId === NO_RESUME ? null : resumeId, offer.candidateNotes);
   return { offer, data };
 }
 

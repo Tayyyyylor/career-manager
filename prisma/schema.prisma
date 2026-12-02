@@ -99,6 +99,9 @@ model Profile {
   githubUrl   String?
   /// Barème d'affichage des notes : 100 ou 20.
   scoreScale  Int      @default(100)
+  /// Précisions sur le parcours absentes du CV (outils utilisés, contexte…),
+  /// prises en compte dans toutes les analyses.
+  additionalInfo String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -222,6 +225,8 @@ model JobOffer {
   sourceUrl    String?
   /// Texte brut de l'annonce (collé ou extrait depuis l'URL).
   description  String
+  /// Remarques du candidat sur l'analyse de cette offre (transmises à l'IA).
+  candidateNotes String?
   analyses     OfferAnalysis[]
   resumes      Resume[]
   applications Application[]

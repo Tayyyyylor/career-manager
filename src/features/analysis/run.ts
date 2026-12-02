@@ -14,6 +14,7 @@ type OfferForAnalysis = {
   company: string | null;
   location: string | null;
   description: string;
+  candidateNotes?: string | null;
 };
 
 export type RunAnalysisResult = {
@@ -34,7 +35,7 @@ export async function runAnalysis(
   resumeId: string | null,
   method: AnalysisMethod,
 ): Promise<RunAnalysisResult> {
-  const data = await loadCandidate(userId, resumeId);
+  const data = await loadCandidate(userId, resumeId, offer.candidateNotes ?? null);
 
   let result: AnalysisResult | undefined;
   let usedMethod: AnalysisMethod = "RULES";

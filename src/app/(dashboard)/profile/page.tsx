@@ -35,6 +35,7 @@ async function ProfileSection() {
     lastName: profile?.lastName ?? "",
     headline: profile?.headline ?? "",
     summary: profile?.summary ?? "",
+    additionalInfo: profile?.additionalInfo ?? "",
     email: profile?.email ?? user.email,
     phone: profile?.phone ?? "",
     location: profile?.location ?? "",

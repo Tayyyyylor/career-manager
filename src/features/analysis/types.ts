@@ -70,6 +70,8 @@ export type CandidateProfile = {
   educations: readonly { degree: string; fieldOfStudy: string | null; institution: string; description: string | null }[];
   /** Texte extrait du CV générique (PDF), s'il existe. */
   resumeText: string | null;
+  /** Précisions du profil et remarques sur l'offre (complément au CV). */
+  extraText?: string | null;
 };
 
 export type OfferInput = {

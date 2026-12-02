@@ -31,8 +31,14 @@ export const aiAnalysisSchema = z.object({
     )
     .describe("Exactement un élément par critère."),
   summary: z.string().describe("Synthèse de l'adéquation en 2 ou 3 phrases."),
-  matchedSkills: z.array(z.string()).describe("Compétences demandées que le candidat démontre."),
-  missingSkills: z.array(z.string()).describe("Compétences demandées absentes ou non démontrées."),
+  matchedSkills: z
+    .array(z.string())
+    .describe("Compétences demandées que le candidat démontre : noms courts (1 à 4 mots), sans commentaire."),
+  missingSkills: z
+    .array(z.string())
+    .describe(
+      "Compétences demandées absentes ou non démontrées : noms courts (1 à 4 mots, ex. « GraphQL », « Tests end-to-end »), sans commentaire ni précision entre parenthèses. Les nuances vont dans gaps.",
+    ),
   strengths: z.array(z.string()).describe("3 à 5 points forts de la candidature."),
   gaps: z.array(z.string()).describe("Manques ou points de vigilance."),
   recommendations: z
@@ -48,6 +54,7 @@ export const aiAnalysisSchema = z.object({
 export const ANALYSIS_SYSTEM_PROMPT = `Tu es une recruteuse expérimentée chargée d'évaluer objectivement l'adéquation entre une offre d'emploi et le parcours d'un candidat.
 
 Règles :
+- Les précisions du profil et les remarques du candidat sur cette offre (<remarques_candidat>) font partie de son parcours déclaré : prends-les en compte au même titre que le CV.
 - Appuie-toi uniquement sur le CV et le profil fournis. N'invente aucune expérience, compétence ou diplôme : ce qui n'est pas mentionné est considéré comme non démontré.
 - Évalue chaque critère de 0 à 100 :
   • hard_skills : compétences techniques et métier exigées par l'offre ;

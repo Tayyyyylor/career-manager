@@ -33,7 +33,7 @@ export async function generateTailoredResume(
 
   const latest = offer.analyses[0];
   const latestDetails = latest ? parseAnalysisDetails(latest.details) : null;
-  const data = await loadCandidate(user.id, latest?.resumeId ?? null);
+  const data = await loadCandidate(user.id, latest?.resumeId ?? null, offer.candidateNotes);
 
   let content: TailoredResumeContent | undefined;
   let usedMethod: AnalysisMethod = "RULES";

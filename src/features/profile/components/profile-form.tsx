@@ -79,6 +79,27 @@ export function ProfileForm({ defaultValues }: { defaultValues: ProfileInput }) 
 
       <Card>
         <CardHeader>
+          <CardTitle>Précisions complémentaires</CardTitle>
+          <CardDescription>
+            Ce qui n&apos;apparaît pas dans ton CV : outils déjà utilisés, contextes, réalisations.
+            Pris en compte dans toutes les analyses et les CV adaptés.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <TextareaField
+              control={control}
+              name="additionalInfo"
+              label="Précisions"
+              rows={5}
+              placeholder={"Ex. Kubernetes et Helm utilisés en 2023 pour migrer une application chez X.\nNotions de JMeter sur un projet de tests de charge."}
+            />
+          </FieldGroup>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Coordonnées & liens</CardTitle>
         </CardHeader>
         <CardContent>

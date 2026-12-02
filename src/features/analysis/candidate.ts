@@ -62,7 +62,12 @@ async function loadResume(userId: string, resumeId: string | null): Promise<Cand
 }
 
 /** Rassemble tout le parcours d'un utilisateur pour l'analyse d'une offre. */
-export async function loadCandidate(userId: string, resumeId: string | null): Promise<CandidateData> {
+export async function loadCandidate(
+  userId: string,
+  resumeId: string | null,
+  /** Remarques du candidat sur l'offre analysée. */
+  offerNotes: string | null = null,
+): Promise<CandidateData> {
   const [profile, skills, experiences, projects, educations, resume] = await Promise.all([
     loadProfile(userId),
     db.skill.findMany({
@@ -103,6 +108,7 @@ export async function loadCandidate(userId: string, resumeId: string | null): Pr
       description: education.description,
     })),
     resumeText: resume?.extractedText ?? null,
+    extraText: [profile?.additionalInfo, offerNotes].filter(Boolean).join("\n") || null,
   };
 
   return { candidate, resume, profile, raw: { skills, experiences, projects, educations } };

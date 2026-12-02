@@ -42,6 +42,7 @@ function buildCorpus(candidate: CandidateProfile): string {
       candidate.headline,
       candidate.summary,
       candidate.resumeText,
+      candidate.extraText,
       ...candidate.skills.map((skill) => skill.name),
       ...candidate.experiences.flatMap((experience) => [
         experience.position,

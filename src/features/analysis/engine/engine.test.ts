@@ -282,3 +282,39 @@ Certification ISTQB appréciée. A solid experience with Selenium is a plus.`;
     expect(result.details.missingSkills).toContain("Go");
   });
 });
+
+describe("précisions du candidat", () => {
+  it("une compétence citée dans les précisions compte comme acquise", () => {
+    const offer = { title: "Ingénieur DevOps", description: "Déploiements sur Kubernetes avec Helm et Jenkins." };
+    const base = { headline: null, summary: null, skills: [], experiences: [], projects: [], educations: [], resumeText: null };
+    const without = analyzeOffer(offer, base, utc(2026, 11));
+    const withNotes = analyzeOffer(
+      offer,
+      { ...base, extraText: "Kubernetes et Helm utilisés en 2023 pour une migration." },
+      utc(2026, 11),
+    );
+    expect(without.details.missingSkills).toEqual(expect.arrayContaining(["Kubernetes", "Helm"]));
+    expect(withNotes.details.matchedSkills).toEqual(expect.arrayContaining(["Kubernetes", "Helm"]));
+    expect(withNotes.details.missingSkills).toContain("Jenkins");
+    expect(withNotes.details.missingSkills).not.toContain("Kubernetes");
+    expect(withNotes.score).toBeGreaterThan(without.score);
+  });
+});
+
+describe("cleanSkillLabel", () => {
+  it("retire les commentaires de l'IA et respecte la longueur maximale", async () => {
+    const { cleanSkillLabel } = await import("@/features/skills/schemas");
+    expect(cleanSkillLabel("API REST (non explicite)")).toBe("API REST");
+    expect(cleanSkillLabel("TypeScript avancé (generics, utility types) non démontré")).toBe(
+      "TypeScript avancé (generics, utility types)",
+    );
+    expect(cleanSkillLabel("Server Components, Server Actions (non précisé)")).toBe(
+      "Server Components, Server Actions",
+    );
+    expect(cleanSkillLabel("Tests end-to-end (Playwright / Cypress)")).toBe("Tests end-to-end (Playwright / Cypress)");
+    expect(cleanSkillLabel("SEO")).toBe("SEO");
+    const long = cleanSkillLabel("Optimisation des performances et du trafic : cache, CDN, Core Web Vitals, lazy loading");
+    expect(long.length).toBeLessThanOrEqual(60);
+    expect(long.startsWith("Optimisation des performances")).toBe(true);
+  });
+});

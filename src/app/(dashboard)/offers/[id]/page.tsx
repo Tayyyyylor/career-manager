@@ -20,6 +20,8 @@ import { ScoreBadge } from "@/features/analysis/components/score";
 import { NewApplicationButton } from "@/features/applications/components/applications-list";
 import { APPLICATION_STATUS_LABELS } from "@/features/applications/constants";
 import { NO_LINK } from "@/features/applications/schemas";
+import { AnalysisFeedback } from "@/features/offers/components/analysis-feedback";
+import { getSkillOptions } from "@/features/skills/queries";
 import { deleteOffer } from "@/features/offers/actions";
 import {
   GenerateResumeButtons,
@@ -54,11 +56,12 @@ async function OfferView({
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const user = await requireUser();
-  const [offer, scale, resumes, ai] = await Promise.all([
+  const [offer, scale, resumes, ai, skills] = await Promise.all([
     getOfferDetail(id),
     getScoreScale(),
     getGenericResumeOptions(),
     getAiAvailability(user.id),
+    getSkillOptions(),
   ]);
   if (!offer) notFound();
 
@@ -120,6 +123,15 @@ async function OfferView({
           </CardContent>
         </Card>
       )}
+
+      <AnalysisFeedback
+        key={latest?.id ?? "none"}
+        offerId={offer.id}
+        missingSkills={latest?.details?.missingSkills ?? []}
+        knownSkills={skills.map((skill) => skill.name.toLowerCase())}
+        initialNotes={offer.candidateNotes ?? ""}
+        latestMethod={latest?.method ?? null}
+      />
 
       <Card>
         <CardHeader>

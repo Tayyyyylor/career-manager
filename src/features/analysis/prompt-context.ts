@@ -21,6 +21,9 @@ export function describeCandidate({ profile, raw }: CandidateData): string {
   if (profile?.headline) lines.push(`Titre : ${profile.headline}`);
   if (profile?.location) lines.push(`Localisation : ${profile.location}`);
   if (profile?.summary) lines.push(`Présentation : ${profile.summary}`);
+  if (profile?.additionalInfo) {
+    lines.push("", "## Précisions du candidat (complément à son CV)", profile.additionalInfo);
+  }
 
   if (raw.skills.length > 0) {
     lines.push("", "## Compétences déclarées");
@@ -82,6 +85,7 @@ export function describeOffer(offer: {
   company: string | null;
   location: string | null;
   description: string;
+  candidateNotes?: string | null;
 }): string {
   return escapeTags(
     [
@@ -177,6 +181,9 @@ function profileAndOffer(data: CandidateData, offer: Parameters<typeof describeO
     "<offre_emploi>",
     describeOffer(offer),
     "</offre_emploi>",
+    ...(offer.candidateNotes
+      ? ["", "<remarques_candidat>", escapeTags(offer.candidateNotes), "</remarques_candidat>"]
+      : []),
   ].join("\n");
 }
 

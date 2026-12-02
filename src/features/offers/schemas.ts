@@ -53,3 +53,13 @@ export const reanalyzeSchema = z.object({
 });
 
 export type ReanalyzeInput = z.infer<typeof reanalyzeSchema>;
+
+/** Avis du candidat après une analyse : compétences confirmées et remarques. */
+export const analysisFeedbackSchema = z.object({
+  /** Libellés tels qu'affichés (nettoyés côté serveur avec `cleanSkillLabel`). */
+  skills: z.array(z.string().trim().min(1).max(300)).max(60),
+  notes: z.string().trim().max(3000, "3 000 caractères maximum."),
+  addNotesToProfile: z.boolean(),
+});
+
+export type AnalysisFeedbackInput = z.infer<typeof analysisFeedbackSchema>;

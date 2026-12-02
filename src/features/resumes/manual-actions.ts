@@ -27,7 +27,7 @@ async function loadContext(userId: string, offerId: string) {
   });
   if (!offer) return null;
   const latest = offer.analyses[0];
-  const data = await loadCandidate(userId, latest?.resumeId ?? null);
+  const data = await loadCandidate(userId, latest?.resumeId ?? null, offer.candidateNotes);
   return { offer, data, analysis: describeAnalysis(latest ? parseAnalysisDetails(latest.details) : null) };
 }
 

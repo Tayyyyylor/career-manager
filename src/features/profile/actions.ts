@@ -32,6 +32,7 @@ export async function saveProfile(input: ProfileInput): Promise<ActionResult> {
     lastName: emptyToNull(fields.lastName),
     headline: emptyToNull(fields.headline),
     summary: emptyToNull(fields.summary),
+    additionalInfo: emptyToNull(fields.additionalInfo),
     email: emptyToNull(fields.email),
     phone: emptyToNull(fields.phone),
     location: emptyToNull(fields.location),

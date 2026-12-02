@@ -11,6 +11,7 @@ export const profileSchema = z.object({
   lastName: optionalText(60),
   headline: optionalText(120),
   summary: optionalText(2000),
+  additionalInfo: optionalText(4000),
   email: optionalEmail,
   phone: optionalText(30),
   location: optionalText(80),
